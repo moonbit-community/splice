@@ -1,4 +1,5 @@
 ///|
+#derive(Eq)
 struct Replacement {
   start_line : Int32
   start_column : Int32
@@ -6,7 +7,7 @@ struct Replacement {
   end_column : Int32
   replacement : String
   unit : PosUnit
-} derive(Eq)
+}
 
 ///|
 impl Compare for Replacement with fn compare(self, other) {
@@ -21,9 +22,10 @@ impl Compare for Replacement with fn compare(self, other) {
 }
 
 ///|
+#derive(Eq, Compare)
 pub(all) enum PosUnit {
   Unicode
-} derive(Eq, Compare)
+}
 
 ///|
 priv struct OffsetReplacement {

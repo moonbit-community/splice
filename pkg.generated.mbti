@@ -15,9 +15,10 @@ pub fn splice(StringView, Array[Replacement]) -> String
 // Errors
 
 // Types and methods
+#derive(Compare, Eq)
 pub(all) enum PosUnit {
   Unicode
-} derive(Compare, Eq)
+}
 pub fn PosUnit::compare(Self, Self) -> Int32
 pub fn PosUnit::equal(Self, Self) -> Bool
 pub fn PosUnit::not_equal(Self, Self) -> Bool
@@ -26,7 +27,8 @@ pub fn PosUnit::op_gt(Self, Self) -> Bool
 pub fn PosUnit::op_le(Self, Self) -> Bool
 pub fn PosUnit::op_lt(Self, Self) -> Bool
 
-type Replacement derive(Eq)
+#derive(Eq)
+type Replacement
 pub fn Replacement::equal(Self, Self) -> Bool
 pub fn Replacement::not_equal(Self, Self) -> Bool
 
